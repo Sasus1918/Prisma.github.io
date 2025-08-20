@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRISMA - Test de Estilos de Aprendizaje</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <!-- Pantalla de Bienvenida -->
+    <div id="welcome-screen" class="screen active">
+        <div class="container">
+            <div class="welcome-content">
+                <div class="logo-section">
+                    <h1 class="logo">PRISMA</h1>
+                    <div class="logo-subtitle">Test de Estilos de Aprendizaje</div>
+                </div>
+                
+                <div class="poetic-text">
+                    <p>Como la luz que se refracta en un prisma revelando todos sus colores,</p>
+                    <p>tu mente tiene múltiples formas de aprender y brillar.</p>
+                    <p>Descubre tu espectro único de aprendizaje.</p>
+                </div>
+
+                <div class="name-section">
+                    <label for="student-name" class="form-label">Tu nombre:</label>
+                    <input type="text" id="student-name" class="form-control" placeholder="Ingresa tu nombre aquí">
+                </div>
+
+                <div class="test-selection">
+                    <h3>Selecciona tu modalidad:</h3>
+                    <div class="test-options">
+                        <button class="btn btn--primary test-option" data-type="express">
+                            <div class="option-title">Test Express</div>
+                            <div class="option-details">30 preguntas • 5 minutos</div>
+                        </button>
+                        <button class="btn btn--primary test-option" data-type="detailed">
+                            <div class="option-title">Test Detallado</div>
+                            <div class="option-details">70 preguntas • 15-20 minutos</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Test -->
+    <div id="test-screen" class="screen">
+        <div class="container">
+            <div class="test-header">
+                <div class="progress-section">
+                    <div class="progress-circle">
+                        <svg class="progress-ring" width="60" height="60">
+                            <circle class="progress-ring-circle" stroke="var(--color-primary)" stroke-width="4" fill="transparent" r="26" cx="30" cy="30"/>
+                        </svg>
+                        <div class="progress-text">0%</div>
+                    </div>
+                    <div class="progress-info">
+                        <span id="current-question">1</span> de <span id="total-questions">30</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-section">
+                <div class="question-text" id="question-text">
+                    <!-- La pregunta se insertará aquí -->
+                </div>
+                
+                <div class="likert-scale">
+                    <div class="scale-labels">
+                        <span>Totalmente en desacuerdo</span>
+                        <span>Totalmente de acuerdo</span>
+                    </div>
+                    <div class="scale-options">
+                        <button class="scale-btn" data-value="1">1</button>
+                        <button class="scale-btn" data-value="2">2</button>
+                        <button class="scale-btn" data-value="3">3</button>
+                        <button class="scale-btn" data-value="4">4</button>
+                        <button class="scale-btn" data-value="5">5</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button id="prev-btn" class="btn btn--secondary">Anterior</button>
+                <button id="next-btn" class="btn btn--primary">Siguiente</button>
+                <button id="finish-btn" class="btn btn--primary hidden">Finalizar Test</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Resultados -->
+    <div id="results-screen" class="screen">
+        <div class="container">
+            <div class="results-header">
+                <h2>Tus Resultados, <span id="results-name"></span></h2>
+                <p class="results-subtitle">Tu espectro único de aprendizaje revelado</p>
+            </div>
+
+            <div class="dashboard" id="dashboard">
+                <div class="chart-grid">
+                    <div class="chart-card">
+                        <h3>Modelo VAK</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="vak-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Modelo Kolb</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="kolb-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Inteligencias Gardner</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="gardner-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Consistencia</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="consistency-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card wide">
+                        <h3>Resumen Integrado</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="summary-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interpretation-section">
+                    <div class="interpretation-card">
+                        <h3>Tu Perfil de Aprendizaje</h3>
+                        <div id="profile-interpretation"></div>
+                    </div>
+
+                    <div class="recommendations-section">
+                        <h3>Recomendaciones Personalizadas</h3>
+                        <div id="recommendations-content"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-section">
+                <button id="generate-pdf" class="btn btn--primary">Generar PDF</button>
+                <button id="restart-test" class="btn btn--secondary">Nuevo Test</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-quote">
+                "Para ver claro, basta con cambiar la dirección de la mirada" - El Principito
+            </div>
+            <div class="footer-info">
+                <div class="developer">Desarrollador: François Tromp</div>
+                <div class="emails">
+                    Sasus1810@hotmail.com | Francoisltrompb@liceofesan.edu.co
+                </div>
+                <div class="branding">PRISMA (EDUMURAL – TEST)</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Procesando resultados...</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
